@@ -16,6 +16,7 @@ export default function CreateReview({ API_URL, onCreated }) {
       rating: newRating,
     })
     if (post.data === 'not authorized') return setMessage('Log in to leave a review.')
+    if (post.data === 'own listing') return setMessage('Hosts can\'t review their own listing.')
     e.target.reset()
     setRating(0)
     setMessage('Thanks for your review!')

@@ -16,3 +16,12 @@ div img {
   height: 100%;
   width: 100%;
 }
+
+.house-main-photo {
+  height: 260px;
+}
+@media (min-width: 768px) {
+  .house-main-photo {
+    height: 420px;
+  }
+}

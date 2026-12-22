@@ -42,8 +42,8 @@ export default function Houses() {
       <Nav />
       <div className="bg-light p-3">
         <div className="container">
-          <form onSubmit={(e) => sendForm(e)} className="input-group row">
-            <div className="input-group mb-3 col">
+          <form onSubmit={(e) => sendForm(e)} className="row g-2">
+            <div className="col-12 col-sm-6 col-lg"><div className="input-group">
               <label className="input-group-text">
                 <i className="fa-solid fa-location-dot" />
               </label>
@@ -56,8 +56,8 @@ export default function Houses() {
                 <option value="">Any Location</option>
                 {locationFilter.map((house, i) => <option value={house.location} key={i}>{house.location}</option>)}
               </select>
-            </div>
-            <div className="input-group mb-3 col">
+            </div></div>
+            <div className="col-12 col-sm-6 col-lg"><div className="input-group">
               <label className="input-group-text">
                 <i className="fa-sharp fa-solid fa-house" />
               </label>
@@ -70,8 +70,8 @@ export default function Houses() {
                 <option value="">Any Rooms</option>
                 {roomsFilter.map((house, i) => <option value={house.rooms} key={i}>{house.rooms} Rooms</option>)}  
               </select>
-            </div>
-            <div className="input-group mb-3 col">
+            </div></div>
+            <div className="col-12 col-sm-6 col-lg"><div className="input-group">
               <span className="input-group-text">
                 <i className="fa-sharp fa-solid fa-dollar-sign" />
               </span>
@@ -81,8 +81,8 @@ export default function Houses() {
                 placeholder="max price"
                 name="price"
               />
-            </div>
-            <div className="input-group mb-3 col">
+            </div></div>
+            <div className="col-12 col-sm-6 col-lg"><div className="input-group">
               <label className="input-group-text">
                 <i className="fa-sharp fa-solid fa-at" />
               </label>
@@ -95,17 +95,17 @@ export default function Houses() {
                 <option value="price">Price (low to high)</option>
                 <option value="-price">Price (high to low)</option>
               </select>
-            </div>
-            <div className="input-group mb-3 col">
+            </div></div>
+            <div className="col-12 col-sm-6 col-lg"><div className="input-group">
               <input
                 type="text"
                 className="form-control"
                 placeholder="House Name..."
                 name="name"
               />
-            </div>
-            <div className="input-group mb-3 col-auto">
-              <button className="btn btn-success">Search</button>
+            </div></div>
+            <div className="col-12 col-lg-auto">
+              <button className="btn btn-success w-100">Search</button>
             </div>
           </form>
         </div>

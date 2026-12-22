@@ -24,14 +24,12 @@ export default function Nav() {
 
   return (
     <div className="container">
-      <div className="row row-cols-3">
-        <div className="col text-left">
-          
-          <Link to="/"><img src="/images/logo-mybnb.png" /></Link>
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+        <div>
+          <Link to="/"><img src="/images/logo-mybnb.png" alt="MyBnB" style={{ height: 56, width: 'auto', maxWidth: '100%' }} /></Link>
         </div>
-        <div className="col"></div>
         { login ?
-          <div className="col text-right">
+          <div className="d-flex flex-wrap gap-2 justify-content-end">
             <Link to="/profile">
               <button  className="btn btn-outline-dark">
                 {user.name}
@@ -41,7 +39,7 @@ export default function Nav() {
             Logout
             </button>
           </div> :
-          <div className="col text-right">
+          <div className="d-flex flex-wrap gap-2 justify-content-end">
             <Link to="/login"><button  className="btn btn-outline-dark">Login</button></Link>
             <Link to="/signup"><button  className="btn btn-outline-dark">Sign Up</button></Link>
           </div>}

@@ -29,7 +29,7 @@ export default function Booking({house, API_URL}) {
 
   return (
     <div className="col">
-      <div className="card" style={{ width: '18rem' }}>
+      <div className="card" style={{ maxWidth: '22rem' }}>
         <div className="card-body">
           <h5 className="card-title">${house.price}/Night</h5>
           <span className="card-text d-block mb-2">{house.reviews || 0} reviews</span>

@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
-export default function Reviews({API_URL}) {
+export default function Reviews({API_URL, onChange}) {
   const [reviewData, setReview] = useState([])
   let {id} = useParams()
   async function retrieveReviews() {
@@ -16,7 +16,7 @@ export default function Reviews({API_URL}) {
   return (
     <>
       {reviewData.map((review,i) => <Review review={review} key={i} />)}
-      <CreateReview API_URL={API_URL} onCreated={retrieveReviews} />
+      <CreateReview API_URL={API_URL} onCreated={() => { retrieveReviews(); onChange && onChange() }} />
     </>
   )
 }
