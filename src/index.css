@@ -20,7 +20,7 @@ div img {
 .house-main-photo {
   height: 260px;
 }
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .house-main-photo {
     height: 420px;
   }

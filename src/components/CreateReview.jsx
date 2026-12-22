@@ -10,11 +10,17 @@ export default function CreateReview({ API_URL, onCreated }) {
   async function submit(e) {
     e.preventDefault()
     if (!newRating) return setMessage('Pick thumbs up or thumbs down first.')
-    let post = await axios.post(`${API_URL}/reviews`, {
-      house: id,
-      description: e.target.description.value,
-      rating: newRating,
-    })
+    let post
+    try {
+      post = await axios.post(`${API_URL}/reviews`, {
+        house: id,
+        description: e.target.description.value,
+        rating: newRating,
+      })
+    } catch (err) {
+      if (err.response && err.response.status === 403) return setMessage('Hosts can\'t review their own listing.')
+      return setMessage('Something went wrong. Please try again.')
+    }
     if (post.data === 'not authorized') return setMessage('Log in to leave a review.')
     if (post.data === 'own listing') return setMessage('Hosts can\'t review their own listing.')
     e.target.reset()

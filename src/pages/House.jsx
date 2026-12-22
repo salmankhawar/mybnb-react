@@ -25,7 +25,7 @@ export default function House() {
       <div>
         <div className="container py-4">
           {/* Grid */} 
-          <div className="row row-cols-1 row-cols-md-2 g-3">
+          <div className="row row-cols-1 row-cols-lg-2 g-3">
             {/* Row */}
             <div className="col">
               {/* Column 1 */}
@@ -49,7 +49,7 @@ export default function House() {
         </div>
 
         <div className="container">
-          <div className="row row-cols-1 row-cols-md-2 g-4">
+          <div className="row row-cols-1 row-cols-lg-2 g-4">
             <div className="col">
               <h2 className="h4">{house.title}</h2>
               <span>
