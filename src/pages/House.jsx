@@ -56,7 +56,7 @@ export default function House() {
                 <i className="fa-solid fa-location-dot" /> {house.location} - {house.rooms} Rooms
               </span>
               <div className="d-flex align-items-center gap-3 my-3">
-                {house.host && house.host.avatar && <img src={house.host.avatar} alt="" className="rounded-circle flex-shrink-0" width={56} height={56} style={{ objectFit: 'cover' }} />}
+                {house.host && house.host.avatar && <img src={house.host.avatar} alt="" className="rounded-circle flex-shrink-0" width={56} height={56} style={{ width: 56, height: 56, objectFit: 'cover' }} />}
                 <span>Hosted by {house.host ? house.host.name : null}</span>
               </div>
               <p>
