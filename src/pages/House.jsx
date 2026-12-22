@@ -14,7 +14,7 @@ export default function House() {
   async function getHouse() {
     let houseData = await axios.get (`${API_URL}/houses/${id}`)
     setHouse(houseData.data)
-    setImage(houseData.data.photos[0])
+    setImage((houseData.data.photos || [])[0])
   }
   useEffect(() => {getHouse()}, [])
 
@@ -23,13 +23,13 @@ export default function House() {
     <>
       <Nav />
       <div>
-        <div className="container border">
+        <div className="container py-4">
           {/* Grid */} 
           <div className="row row-cols-2">
             {/* Row */}
             <div className="col">
               {/* Column 1 */}
-              <img src={clickedImage} />
+              <img src={clickedImage} alt={house.title} className="img-fluid rounded" style={{ width: '100%', height: 420, objectFit: 'cover' }} />
             </div>
             <div className="col">
               {/* Column 2 */}
@@ -38,8 +38,8 @@ export default function House() {
                 <div className="row row-cols-3">
                   {/* Gallery has 3 columns */}
                   {house.photos ? house.photos.map((element, i) => (
-                    <div className="col" key={i} onClick={e =>(setImage(element))}>
-                      <img src={element} />
+                    <div className="col mb-3" key={i} onClick={e =>(setImage(element))} style={{ cursor: 'pointer' }}>
+                      <img src={element} alt="" className="img-fluid rounded" style={{ width: '100%', height: 130, objectFit: 'cover', outline: element === clickedImage ? '3px solid #198754' : 'none' }} />
                     </div>
                   )) : null }
                 </div>
@@ -51,14 +51,14 @@ export default function House() {
         <div className="container">
           <div className="row row-cols-2">
             <div className="col">
-              <h5>{house.title}</h5>
+              <h2 className="h4">{house.title}</h2>
               <span>
                 <i className="fa-solid fa-location-dot" /> {house.location} - {house.rooms} Rooms
               </span>
               <div className="container">
                 <div className="row row-cols-3">
                   <div className="col">
-                    <img src={house.host ? house.host.avatar : null} />
+                    {house.host && house.host.avatar && <img src={house.host.avatar} alt="" className="rounded-circle" width={56} height={56} />}
                   </div>
                   <div className="col">
                     <span>Hosted By</span>
@@ -70,7 +70,7 @@ export default function House() {
               <p>
                 {house.description}
               </p>
-              <h5>{house.reviews} Reviews</h5>
+              <h5 className="mt-4">{house.reviews || 0} {house.reviews === 1 ? 'Review' : 'Reviews'}</h5>
               <Reviews API_URL={API_URL} />
             </div>
             <Booking house={house} API_URL={API_URL} />

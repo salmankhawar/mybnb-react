@@ -14,6 +14,10 @@ export default function Booking({house, API_URL}) {
       house: id
     }
     let post = await axios.post(`${API_URL}/bookings`, booking)
+    if (post.data === 'not authorized') {
+      window.location.href = '/login'
+      return
+    }
     setBooked(true)
   }
 
@@ -28,10 +32,11 @@ export default function Booking({house, API_URL}) {
       <div className="card" style={{ width: '18rem' }}>
         <div className="card-body">
           <h5 className="card-title">${house.price}/Night</h5>
-          <span className="card-text">{house.reviews} Reviews</span>
+          <span className="card-text d-block mb-2">{house.reviews || 0} reviews</span>
           {!booked ? 
             (<form onSubmit={(e) => createBooking(e) }>
               <textarea
+                className="form-control mb-2"
                 name="description"
                 rows={5}
                 placeholder="Send the host a message..."

@@ -1,4 +1,3 @@
-import logo from './logo.svg'
 import './App.css'
 import House from './pages/House'
 import HouseCreate from './pages/HouseCreate'
@@ -18,7 +17,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Houses />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/edithouse" element={<EditHouse />} />
+          <Route path="/edithouse/:id" element={<EditHouse />} />
           <Route path="/house/:id" element={<House />} />
           <Route path="/housecreate" element={<HouseCreate />} />
           <Route path="/login" element={<Login />} />

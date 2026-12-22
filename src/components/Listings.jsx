@@ -34,6 +34,7 @@ export default function Listings({userInfo, API_URL}) {
                   <img
                     src={element.photos[0]}
                     className="img-fluid rounded-start"
+                    style={{ height: '100%', objectFit: 'cover' }}
                     alt="..."
                   />
                 </div>
@@ -46,15 +47,15 @@ export default function Listings({userInfo, API_URL}) {
                     <p className="card-text">{element.description}</p>
                     <p className="card-text">
                       <small className="text-muted">
-                        Last updated {element.updated}
+                        Last updated {new Date(element.updated).toLocaleDateString('en-GB')}
                       </small>
                     </p>
-                    <button className="btn btn-outline-secondary">
-                      <Link to="/edithouse">Edit</Link>
-                    </button>
-                    <button className="btn btn-outline-success">
-                      <Link to="/house">View</Link>
-                    </button>
+                    <Link to={`/edithouse/${element._id}`} className="btn btn-outline-secondary me-2">
+                      Edit
+                    </Link>
+                    <Link to={`/house/${element._id}`} className="btn btn-outline-success">
+                      View
+                    </Link>
                   </div>
                 </div>
               </div>

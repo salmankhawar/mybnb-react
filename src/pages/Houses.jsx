@@ -104,14 +104,14 @@ export default function Houses() {
                 name="name"
               />
             </div>
-            <div className="input-group mb-3 col">
+            <div className="input-group mb-3 col-auto">
               <button className="btn btn-success">Search</button>
             </div>
           </form>
         </div>
       </div>
       <div className="container">
-        <div className="row row-cols-4">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 pt-4">
           {houses.map((house, i) => <HouseThumbnail house={house} key={i} /> )}
         </div>
       </div>

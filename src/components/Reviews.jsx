@@ -16,7 +16,7 @@ export default function Reviews({API_URL}) {
   return (
     <>
       {reviewData.map((review,i) => <Review review={review} key={i} />)}
-      <CreateReview API_URL={API_URL} />
+      <CreateReview API_URL={API_URL} onCreated={retrieveReviews} />
     </>
   )
 }
